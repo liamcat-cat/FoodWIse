@@ -1,0 +1,490 @@
+:root {
+    --green-900: #123d2a;
+    --green-800: #185536;
+    --green-700: #237448;
+    --green-600: #2f8a55;
+    --green-100: #eaf5ed;
+    --green-50: #f5faf6;
+    --cream: #fbfcf8;
+    --text: #26352c;
+    --muted: #64736a;
+    --white: #ffffff;
+    --border: #dce9df;
+    --shadow: 0 12px 30px rgba(21, 66, 42, 0.09);
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 2. Header and navigation */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 12px 5%;
+    background: rgba(18, 61, 42, 0.97);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 170px;
+    max-height: 62px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 10px 13px;
+    border-radius: 9px;
+    color: #f4fff6;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+nav a.active {
+    color: var(--green-900);
+    background: #d9f0df;
+}
+
+/* 3. Main sections and headings */
+section {
+    width: min(1160px, 90%);
+    margin: 0 auto;
+    padding: 76px 0;
+}
+
+section + section {
+    border-top: 1px solid var(--border);
+}
+
+h1, h2, h3 {
+    color: var(--green-900);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+}
+
+h1 {
+    margin: 10px 0 16px;
+    font-size: clamp(2.7rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+}
+
+h3 {
+    margin: 12px 0 9px;
+    font-size: 1.2rem;
+}
+
+p {
+    margin-bottom: 14px;
+    color: var(--muted);
+}
+
+section > p:first-of-type {
+    max-width: 760px;
+}
+
+/* 4. Home page hero */
+#home {
+    width: 100%;
+    max-width: none;
+    padding: 90px max(5%, calc((100% - 1160px) / 2));
+    text-align: center;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(173, 219, 184, 0.38), transparent 27%),
+        linear-gradient(135deg, #f1f8f1 0%, #e3f2e6 55%, #f8fbf5 100%);
+}
+
+#home > p:first-child {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 16px;
+    border: 1px solid #c9e4d0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--green-700);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+#home h1 {
+    color: var(--green-800);
+}
+
+#home h2 {
+    max-width: 760px;
+    margin: 0 auto 14px;
+}
+
+#home > p {
+    max-width: 700px;
+    margin: 0 auto 18px;
+}
+
+#home img {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    max-height: 440px;
+    margin: 38px auto 48px;
+    border: 7px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+}
+
+#home h2,
+#home h2 + p {
+    text-align: center;
+}
+
+/* 5. Buttons */
+.button {
+    display: inline-block;
+    margin: 14px 0;
+    padding: 13px 23px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green-700);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(35, 116, 72, 0.2);
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.button:hover {
+    background: var(--green-900);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(35, 116, 72, 0.25);
+}
+
+/* 6. Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.card {
+    min-width: 0;
+    padding: 27px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 5px 18px rgba(21, 66, 42, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #b9d9c1;
+    box-shadow: var(--shadow);
+}
+
+.card > :first-child {
+    font-size: 2rem;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.card ul,
+.card ol {
+    padding-left: 22px;
+}
+
+/* 7. Image placeholders and content images */
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    margin: 25px 0;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--green-100);
+    text-align: center;
+}
+
+.placeholder img {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+/* 8. Callouts, notes, tags and lists */
+.callout,
+.note {
+    margin: 24px 0;
+    padding: 22px 25px;
+    border: 1px solid #cfe5d4;
+    border-left: 5px solid var(--green-600);
+    border-radius: 12px;
+    background: #edf7ef;
+}
+
+.callout strong,
+.note strong {
+    color: var(--green-900);
+}
+
+.callout p:last-child,
+.note p:last-child {
+    margin-bottom: 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.tags span {
+    padding: 8px 14px;
+    border: 1px solid #cfe5d4;
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-800);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+ul, ol {
+    margin: 16px 0;
+    padding-left: 26px;
+}
+
+li {
+    margin-bottom: 9px;
+    padding-left: 3px;
+    color: var(--muted);
+}
+
+.slogan {
+    margin-top: 35px;
+    color: var(--green-800);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* 9. Video section */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.video-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 5px 18px rgba(21, 66, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.video-card h3 {
+    margin-top: 0;
+    font-size: 1.08rem;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    margin-top: 13px;
+    border-radius: 11px;
+    background: #17251c;
+}
+
+/* 10. External resource links */
+#resources .card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green-700);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#resources .card a:hover {
+    color: var(--green-900);
+    text-decoration: underline;
+}
+
+/* 11. Footer - stays after the content, not over it */
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 28px 5%;
+    background: var(--green-900);
+    color: var(--white);
+    text-align: center;
+}
+
+footer img {
+    display: block;
+    width: 145px;
+    max-height: 65px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+footer p {
+    margin: 0;
+    color: #e0eee3;
+    font-size: 0.92rem;
+}
+
+/* 12. Keyboard accessibility */
+a:focus-visible {
+    outline: 3px solid #f2c66d;
+    outline-offset: 3px;
+}
+
+/* 13. Tablet layout */
+@media (max-width: 950px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 13px 4%;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section {
+        padding: 58px 0;
+    }
+}
+
+/* 14. Mobile layout */
+@media (max-width: 600px) {
+    header {
+        position: relative;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    section {
+        width: 90%;
+        padding: 45px 0;
+    }
+
+    #home {
+        padding: 60px 5%;
+    }
+
+    #home img {
+        margin: 28px auto 35px;
+        border-width: 4px;
+        border-radius: 16px;
+    }
+
+    .cards,
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .video-card {
+        padding: 21px;
+    }
+
+    footer {
+        padding: 24px 5%;
+    }
+}
